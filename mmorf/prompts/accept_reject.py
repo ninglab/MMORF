@@ -41,7 +41,7 @@ def initial_prompt(memory):
     if len(memory["context"]) > 0:
         prompt += f"""\nPlease consider the following additional context from the user:\n{memory['context']}\n"""
     if len(memory["search"].rejected_routes) > 0:
-        prompt += f"""\nPreviously rejected routes:\n"""
+        prompt += """\nPreviously rejected routes:\n"""
         if len(memory["search"].rejected_routes) > 3:
             prompt += f"""({len(memory["search"].rejected_routes)-3} earlier rejected routes omitted for brevity)\n"""
         for idx, rejected in enumerate(memory["search"].rejected_routes):

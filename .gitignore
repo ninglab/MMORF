@@ -7,3 +7,6 @@ mmorf/prepare_data/purch_cost.json
 *.yml
 my.env
 mmorf_largefiles.zip
+__pycache__
+*.pyc
+.venv

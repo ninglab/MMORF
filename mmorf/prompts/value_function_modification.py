@@ -57,13 +57,13 @@ def continuation_prompt(memory):
     if memory.get("context", None) is not None and len(memory["context"]) > 0:
         prompt += f"""\n\nUser context: {memory['context']}."""
     prompt += f"""\n\nThe current value function is: `{memory['value_function']}`. User context: {memory['context']}."""
-    prompt += f"""\nPrevious actions:"""
+    prompt += """\nPrevious actions:"""
     for act in memory["actions"]:
         prompt += f"\n - {act}"
     if memory["steps_remaining"] > 2:
         prompt += f"""\nYou have {memory["steps_remaining"]} steps remaining.  Examine the updated route values to decide if you are satisfied with the current value function or if you want to modify it further."""
     elif memory["steps_remaining"] == 2:
-        prompt += f"""\nThis is your final opportunity to change the value function.  Change it to the best value function you have explored, or finalize the current value function."""
+        prompt += """\nThis is your final opportunity to change the value function.  Change it to the best value function you have explored, or finalize the current value function."""
     elif memory["steps_remaining"] == 1:
-        prompt += f"""\nYou have no steps remaining. You must finalize your value function."""
+        prompt += """\nYou have no steps remaining. You must finalize your value function."""
     return prompt

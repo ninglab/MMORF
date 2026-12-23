@@ -10,23 +10,24 @@ git clone https://github.com/ninglab/MMORF.git
 cd MMORF
 ```
 
-2. Download and unpack necessary data/model files from this HuggingFace bucket: `frazierbaker/mmorf-largefiles`.
+2. Download and unpack necessary data/model files from this HuggingFace Bucket: `frazierbaker/mmorf-largefiles`.  You may use this URL: [https://huggingface.co/buckets/frazierbaker/mmorf-largefiles/resolve/mmorf_largefiles.zip](https://huggingface.co/buckets/frazierbaker/mmorf-largefiles/resolve/mmorf_largefiles.zip).
 
-Unzip `mmorf-largefiles.zip` file and copy them into in `mmorf` so that they are in the following locations:
+Unzip `mmorf_largefiles.zip` from the project root.  Every file is stored with its
+final path, so no copying is needed:
 ```
-saved_model/policy_model.ckpt
-saved_model/template_rules.dat
-saved_model/value_pc.pt
-prepare_data/origin_dict.csv
-prepare_data/purch_cost.json
-data/aizynthfinder.zip
+unzip mmorf_largefiles.zip
 ```
 
-For the supplementary AiZynthFinder MCTS-based implementation,
-unzip `data/aizynthfinder.zip` in the `data` directory:
+This places the model and data files, including those for the supplementary
+AiZynthFinder MCTS-based implementation, in the following locations:
 ```
-cd data && unzip aizynthfinder.zip
-``` 
+mmorf/saved_model/policy_model.ckpt
+mmorf/saved_model/template_rules.dat
+mmorf/saved_model/value_pc.pt
+mmorf/prepare_data/origin_dict.csv
+mmorf/prepare_data/purch_cost.json
+data/aizynthfinder/
+```
 
 3. Install Python 3.11.1, then run the following commands from the project root:
 ```
@@ -78,6 +79,9 @@ This will provide you with a command-line interface to explore MMORF systems.
 
 ## Running MMORF Representative Systems<a name="running"></a>
 
+*Please note, this assumes a GPU device available on your system at cuda:0.
+If you have a different configuration, please change the `--device` parameter `test_rfas.sh` and `test_masil.sh` to match your hardware.*
+
 ### Running MASIL
 
 To run MASIL on one of the tasks in our dataset, use the following command:
@@ -95,7 +99,7 @@ for idx in $(seq 1 "$(wc -l < data/main_tasks.txt)"); do
 done
 ```
 
-Output will be stored in a new directory, `MASIL_all_{BaseLLM}`.
+Output will be stored in a new directory, `MASIL_ALL_{BaseLLM}`.
 
 
 ### Running RFAS
@@ -115,7 +119,7 @@ for idx in $(seq 1 "$(wc -l < data/main_tasks.txt)"); do
 done
 ```
 
-Output will be stored in a new directory, `RFAS_all_{BaseLLM}`.
+Output will be stored in a new directory, `RFAS_ALL_{BaseLLM}`.
 
 ## Dataset<a name="dataset"></a>
 
