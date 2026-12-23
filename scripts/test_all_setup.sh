@@ -17,7 +17,7 @@ export SMILES=$(sed -n "${3}p" data/${DATASET_PREFIX}_products.txt)
 export TASK=$(sed -n "${3}p" data/${DATASET_PREFIX}_tasks.txt)
 
 
-if [ "$3" -lt 112 ]; then
+if [[ ( "$3" -lt 105 && "$DATASET_PREFIX" == "main" ) || ( "$3" -lt 25 && "$DATASET_PREFIX" == "surechembl" ) ]]; then
     export CONTEXT="$TASK Only worry about the explicitly specified constraints in the prompt.  Consider only molecules listed as IARC Group 1, 2A, or 2B to be carcinogens, if applicable to the prompt. Additionally, do not worry about molecules that are known to be safe (IARC Group 3 or unlisted), even if they are flagged as possibly carcinogenic by the models, unless you sincerely believe them to be potential carcinogens based on your chemistry expertise."
 fi
 
