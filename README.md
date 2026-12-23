@@ -10,17 +10,23 @@ git clone https://github.com/ninglab/MMORF.git
 cd MMORF
 ```
 
-2. Download and unpack necessary data/model files from this link:
-[https://frazierbaker.com/mmorf_largefiles.zip](https://frazierbaker.com/mmorf_largefiles.zip)
+2. Download and unpack necessary data/model files from this HuggingFace bucket: `frazierbaker/mmorf-largefiles`.
 
-Unzip the files and copy them into in `mmorf` so that they are in the following locations:
+Unzip `mmorf-largefiles.zip` file and copy them into in `mmorf` so that they are in the following locations:
 ```
 saved_model/policy_model.ckpt
 saved_model/template_rules.dat
 saved_model/value_pc.pt
 prepare_data/origin_dict.csv
 prepare_data/purch_cost.json
+data/aizynthfinder.zip
 ```
+
+For the supplementary AiZynthFinder MCTS-based implementation,
+unzip `data/aizynthfinder.zip` in the `data` directory:
+```
+cd data && unzip aizynthfinder.zip
+``` 
 
 3. Install Python 3.11.1, then run the following commands from the project root:
 ```
