@@ -3,6 +3,13 @@ import time
 from .base import LLM
 import os
 
+
+def _vllm_base_url():
+    url = os.environ.get("VLLM_URL", "localhost")
+    if url.startswith(("http://", "https://")):
+        return f"{url.rstrip('/')}/v1"
+    return f"http://{url}:{os.environ.get('VLLM_PORT', 7773)}/v1"
+
 class Qwen30BInstruct(LLM):
     def setup_model(self):
         self.model = "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8"
@@ -11,7 +18,7 @@ class Qwen30BInstruct(LLM):
     def get_response(self, messages, retry=True, **kwargs):
         client = OpenAI(
             api_key=os.environ.get("VLLM_API_KEY", None),
-            base_url=f"http://{os.environ.get('VLLM_URL','localhost')}:{os.environ.get('VLLM_PORT',7773)}/v1"
+            base_url=_vllm_base_url()
         )
         # while self.timestamp > (time.time() - 30):
         #     time.sleep(10)
@@ -44,7 +51,7 @@ class KimiK2Thinking(LLM):
     def get_response(self, messages, retry=True, **kwargs):
         client = OpenAI(
             api_key=os.environ.get("VLLM_API_KEY", None),
-            base_url=f"http://{os.environ.get('VLLM_URL','localhost')}:{os.environ.get('VLLM_PORT',7773)}/v1"
+            base_url=_vllm_base_url()
         )
         # while self.timestamp > (time.time() - 30):
         #     time.sleep(10)
@@ -72,7 +79,7 @@ class MistralNemo12B(LLM):
     def get_response(self, messages, retry=True, **kwargs):
         client = OpenAI(
             api_key=os.environ.get("VLLM_API_KEY", None),
-            base_url=f"http://{os.environ.get('VLLM_URL','localhost')}:{os.environ.get('VLLM_PORT',7773)}/v1"
+            base_url=_vllm_base_url()
         )
         # while self.timestamp > (time.time() - 30):
         #     time.sleep(10)

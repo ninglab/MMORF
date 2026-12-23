@@ -4,7 +4,6 @@ from mmorf.utils.admet_ai import carc_cache, get_admet_model, save_carc_cache
 from mmorf.utils.bbsa import bbsa_alerts
 from mmorf.utils.tanimoto import tanimoto_similarity, save_fpsim_cache
 from mmorf.utils.pubchem import get_ghs_from_pubchem
-from mmorf.utils.feasibility import fs_feasibility, llm_feasibility, rfm_feasibility
 from mmorf.utils.template_matching import reaction_from_smiles
 # from mmorf.utils.coprinet_apptainer import cost_estimate
 from mmorf.utils.pyro_list import pyro
@@ -21,7 +20,7 @@ def cost_calculator(rt):
     mols = [n for n in g.nodes if g.in_degree(n) == 0 and ">>" not in n]  # Get all unsynthesized molecules (purchasable reactants)
     if len(mols) == 0:
         return "Unknown"
-    cost_estimates = [purch_cost.get(m, 0.0) for m in mols]
+    cost_estimates = [purch_cost.get(m, purch_cost.get(canonicalize(m), 0.0)) for m in mols]
     costs = []
     for cost in cost_estimates:
         if isinstance(cost, str):

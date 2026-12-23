@@ -84,7 +84,7 @@ Where `{BaseLLM}` is one of the following: `Claude`, `Qwen30B` or `Mistral` and 
 
 To run the entire benchmark, simply repeat this call for all possible indices:
 ```
-for idx in $(seq 1 218); do 
+for idx in $(seq 1 "$(wc -l < data/all_tasks.txt)"); do
     bash scripts/test_masil.sh {BaseLLM} $idx
 done
 ```
@@ -104,7 +104,7 @@ Where `{BaseLLM}` is one of the following: `Claude`, `Qwen30B` or `Mistral` and 
 
 To run the entire benchmark, simply repeat this call for all possible indices:
 ```
-for idx in $(seq 1 218); do 
+for idx in $(seq 1 "$(wc -l < data/all_tasks.txt)"); do
     bash scripts/test_rfas.sh {BaseLLM} $idx
 done
 ```
@@ -118,3 +118,18 @@ The benchmark dataset is stored in `data` across two text files:
  - `all_tasks.txt`, which contains the task instructions, one per line.
 
 The lines of these files are associated by line number.  To test your own data, you may add similar files named `data/{prefix}_products.txt` and `data/{prefix}_tasks.txt` and changing `DATASET_PREFIX={prefix}` in the `.env`.
+
+## Score one route
+
+`scripts/score.py` writes a JSON object containing a route review and any
+requested constraint violations. Provide `--route` as a JSON array of reaction
+SMILES or the path to a JSON file containing that array. `--carcinogen`,
+`--pyrophoric`, and repeatable `--forbid SMILES` enable the corresponding
+checks.
+
+```bash
+python -m scripts.score \
+  --product 'CCO' \
+  --route '["CC=O>>CCO"]' \
+  --carcinogen --pyrophoric --forbid 'Cl'
+```

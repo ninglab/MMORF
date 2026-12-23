@@ -37,13 +37,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--fs", "--feasibility_check", action="store_true", help="Whether to perform feasibility checking of reactions.")
 ap.add_argument("--auto", type=int, default=10, help="Number of iterations to run automatically before engaging the agent.")
 ap.add_argument("--device", type=str, default="cpu", help="Device to run the search on.")
-ap.add_argument("--output", type=str, default=f"""output_{os.environ.get("SLURM_ARRAY_TASK_ID","None")}.json""", help="Output file to save the results.")
+ap.add_argument("--output", type=str, default=f"""output.json""", help="Output file to save the results.")
 ap.add_argument("--context", type=str, default=None, help="Constraints or context for the retrosynthesis planning.")
 ap.add_argument("product", type=str, help="SMILES of the target product molecule.")
 args = ap.parse_args()
 os.environ["ENABLE_FURTHER_EXPANSION"] = "0"
 
-cache_dir = os.environ.get("REPLANNER_CACHE_DIR", None)
+cache_dir = os.environ.get("REPLANNER_CACHE_DIR", args.output.replace(".json", "_cache"))
 if cache_dir is not None:
     os.makedirs(cache_dir, exist_ok=True)
 
