@@ -1,5 +1,8 @@
 # MMORF
 
+This is the official implementation of MMORF: A Multi-agent Framework for Designing Multi-
+objective Retrosynthesis Planning Systems!
+
 ## Setup
 
 ### Manual Installation
