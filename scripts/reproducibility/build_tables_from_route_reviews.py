@@ -541,7 +541,7 @@ def build(results: Path, reviews: dict, output: Path, surechembl: bool) -> None:
     grouped, misses = route_rows(results, reviews, surechembl)
     if misses:
         print(f'RECOMPUTED {len(misses)} ROUTE REVIEW CACHE MISSES', flush=True)
-    tasks = (ROOT / 'data/surechembl_tasks.txt' if surechembl else ROOT / 'data/all_tasks.txt').read_text().splitlines()
+    tasks = (ROOT / 'data/surechembl_tasks.txt' if surechembl else ROOT / 'data/main_tasks.txt').read_text().splitlines()
     cas_map = json.loads((ROOT / 'scripts/reproducibility/caches/initial/smiles_map.json').read_text())
     bad = iarc_cas()
     # SureChemBL consists of 25 HCMO tasks followed by 25 SCMO tasks.

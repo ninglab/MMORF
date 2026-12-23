@@ -38,7 +38,7 @@ ANTHROPIC_API_KEY=sk-ant-api00000000000000000
 VLLM_API_KEY=...
 VLLM_PORT=...
 VLLM_URL=...
-DATASET_PREFIX=all
+DATASET_PREFIX=main
 ```
 
 *For more information on running a vLLM server, please see their [documentation](https://docs.vllm.ai/en/latest/).*
@@ -57,7 +57,7 @@ ANTHROPIC_API_KEY=sk-ant-api00000000000000000
 VLLM_API_KEY=...
 VLLM_PORT=...
 VLLM_URL=...
-DATASET_PREFIX=all
+DATASET_PREFIX=main
 ```
 
 *For more information on running a vLLM server, please see their [documentation](https://docs.vllm.ai/en/latest/).*
@@ -80,11 +80,11 @@ To run MASIL on one of the tasks in our dataset, use the following command:
 bash scripts/test_masil.sh {BaseLLM} {OneIndex}
 ```
 
-Where `{BaseLLM}` is one of the following: `Claude`, `Qwen30B` or `Mistral` and `{OneIndex}` is the line number corresponding to the product in `data/all_products.txt` and the instructions in `data/all_tasks.txt`.
+Where `{BaseLLM}` is one of the following: `Claude`, `Qwen30B` or `Mistral` and `{OneIndex}` is the line number corresponding to the product in `data/main_products.txt` and the instructions in `data/main_tasks.txt`.
 
 To run the entire benchmark, simply repeat this call for all possible indices:
 ```
-for idx in $(seq 1 "$(wc -l < data/all_tasks.txt)"); do
+for idx in $(seq 1 "$(wc -l < data/main_tasks.txt)"); do
     bash scripts/test_masil.sh {BaseLLM} $idx
 done
 ```
@@ -100,11 +100,11 @@ To run RFAS on one of the tasks in our dataset, use the following command:
 bash scripts/test_rfas.sh {BaseLLM} {OneIndex}
 ```
 
-Where `{BaseLLM}` is one of the following: `Claude`, `Qwen30B` or `Mistral` and `{OneIndex}` is the line number corresponding to the product in `data/all_products.txt` and the instructions in `data/all_tasks.txt`.
+Where `{BaseLLM}` is one of the following: `Claude`, `Qwen30B` or `Mistral` and `{OneIndex}` is the line number corresponding to the product in `data/main_products.txt` and the instructions in `data/main_tasks.txt`.
 
 To run the entire benchmark, simply repeat this call for all possible indices:
 ```
-for idx in $(seq 1 "$(wc -l < data/all_tasks.txt)"); do
+for idx in $(seq 1 "$(wc -l < data/main_tasks.txt)"); do
     bash scripts/test_rfas.sh {BaseLLM} $idx
 done
 ```
@@ -113,11 +113,16 @@ Output will be stored in a new directory, `RFAS_all_{BaseLLM}`.
 
 ## Dataset<a name="dataset"></a>
 
-The benchmark dataset is stored in `data` across two text files:
- - `all_products.txt`, which contains the product SMILES, one per line and
- - `all_tasks.txt`, which contains the task instructions, one per line.
+The manuscript's primary **Main210** dataset is stored in:
 
-The lines of these files are associated by line number.  To test your own data, you may add similar files named `data/{prefix}_products.txt` and `data/{prefix}_tasks.txt` and changing `DATASET_PREFIX={prefix}` in the `.env`.
+- `main_products.txt` and `main_tasks.txt`: 210 aligned product/task pairs, comprising 105 HCMO tasks followed by 105 SCMO tasks.
+- `main_product_source.csv`: the source of each Main210 product. Sources are assigned in priority order as LARC, USPTO (only if not also in LARC), then BBBP.
+
+The manuscript's secondary **Sure50** (SureChEMBL) dataset is stored in:
+
+- `surechembl_products.txt` and `surechembl_tasks.txt`: 50 aligned product/task pairs, comprising 25 HCMO tasks followed by 25 SCMO tasks.
+
+The lines within each product/task pair are associated by line number. To test custom data, add `data/{prefix}_products.txt` and `data/{prefix}_tasks.txt`, then set `DATASET_PREFIX={prefix}` in `.env`.
 
 ## Score one route
 
