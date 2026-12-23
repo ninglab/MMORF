@@ -169,7 +169,7 @@ def DepthLimit(depth):
         return f"Invalid depth limit: {depth}. Please provide a positive integer or -1 to remove the limit.", True
     memory["restrictions"]["max_depth"] = depth
     if depth == -1:
-        return f"Removed depth limit.  "+json.dumps(get_restricted_routes(memory), indent=1), False
+        return "Removed depth limit.  "+json.dumps(get_restricted_routes(memory), indent=1), False
     memory["search"].restrictions = memory["restrictions"]
     memory["search"].revise_restrictions()
     return f"""Set depth limit to {depth}.\nUpdated routes: """+json.dumps(get_restricted_routes(memory), indent=1), False

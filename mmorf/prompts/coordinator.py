@@ -41,7 +41,7 @@ def initial_prompt(memory):
     if len(memory["context"]) > 0:
         prompt += f"\nPlease consider the following additional context for planning:\n{memory['context']}\n"
     if len(memory["search"].coordinator_memory) > 0:
-        prompt += f"\nPrevious planning decisions made by the coordinator:\n"
+        prompt += "\nPrevious planning decisions made by the coordinator:\n"
         for entry in memory["search"].coordinator_memory:
             prompt += f" - {entry}\n"
     prompt += f"""\nThe current pruning restrictions are: {json.dumps(memory['restrictions'], indent=1)}.\n\nThe current value function is {memory["value_function"]}.\n\nYou may choose one action."""

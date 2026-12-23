@@ -14,24 +14,25 @@ def create_route_graph(route, canonical=False):
         nx.DiGraph: A directed graph representing the synthesis route.
     """
     G = nx.DiGraph()
-    
+
     for reaction in route:
         parts = reaction.split(">")
         if len(parts) < 2:
             continue  # Skip invalid reactions
         
         reactants = parts[0].split(".")
-        product = parts[-1].strip()
+        products = parts[-1].strip().split(".")
         if canonical:
             reactants = [canonicalize(r.strip()) for r in reactants]
-            product = canonicalize(product.strip())
+            products = [canonicalize(product.strip()) for product in products]
         else:
             reactants = [r.strip() for r in reactants]
-            product = product.strip()
+            products = [product.strip() for product in products]
         
         for reactant in reactants:
             G.add_edge(reactant.strip(), reaction.strip())
-        G.add_edge(reaction.strip(), product.strip())
+        for product in products:
+            G.add_edge(reaction.strip(), product.strip())
     return G
 
 def get_reaction_depth(route, reaction_or_molecule):
@@ -57,5 +58,3 @@ def get_reaction_depth(route, reaction_or_molecule):
         if ">>" in node:
             depth += 1
     return depth
-
-    

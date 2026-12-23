@@ -94,9 +94,9 @@ class BaseAgent(object):
             self.memory["steps_remaining"] -= 1
             if self.memory["error"]:
                 if len(self.memory["results"]) > 0:
-                    self.log({"role": "error", "content": f"An error occurred during execution."+self.memory["results"][-1]})
+                    self.log({"role": "error", "content": "An error occurred during execution."+self.memory["results"][-1]})
                 else:
-                    self.log({"role": "error", "content": f"An error occurred during execution."})
+                    self.log({"role": "error", "content": "An error occurred during execution."})
                 if stop_on_error:
                     return False
                 else:

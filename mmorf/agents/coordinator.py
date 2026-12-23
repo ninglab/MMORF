@@ -4,7 +4,6 @@ import os, json
 from .base_agent import BaseAgent
 from ..utils.route_review import format_route
 from typing import List, Union, Dict, Any
-from ..search.meea.graph import Node
 
 with open(os.path.dirname(__file__) + "/../toolsets/coordinator.py", "r") as f:
     toolset = f.read()
@@ -103,7 +102,7 @@ class Coordinator(BaseAgent):
             cagent.memory["search"].continue_iterations = cagent.memory["continue_iterations"]
             if isinstance(cagent.memory["continue_expand"], str):
                 cagent.memory["search"].next_node = cagent.memory["routes"][cagent.memory["continue_expand"]]["node"]
-            elif isinstance(cagent.memory["continue_expand"], Node):
+            elif hasattr(cagent.memory["continue_expand"], "partial_route") or hasattr(cagent.memory["continue_expand"], "action_index"):
                 cagent.memory["search"].next_node = cagent.memory["continue_expand"]
             return bool(cagent.memory["continue_expand"])
         return callback

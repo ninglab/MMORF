@@ -46,7 +46,3 @@ def batch_smiles_to_fp(s_list, fp_dim=2048):
     fps = np.array(fps)
     assert fps.shape[0] == len(s_list) and fps.shape[1] == fp_dim
     return fps
-
-from mmorf.utils.feasibility import fs_feasibility
-def is_feasible(reaction_smiles):
-    return fs_feasibility(reaction_smiles)

@@ -29,8 +29,6 @@ RUN mkdir -p saved_model prepare_data
 # COPY saved_model/value_pc.pt saved_model/
 # COPY prepare_data/origin_dict.csv prepare_data/
 
-RUN cd mmorf/prepare_data && gunzip purch_cost.json.gz
-
 ENV PYTHONUNBUFFERED=1
 
 ENTRYPOINT ["/bin/bash"]

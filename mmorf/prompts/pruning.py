@@ -50,13 +50,13 @@ def continuation_prompt(memory):
     if memory.get("context", None) is not None and len(memory["context"]) > 0:
         prompt += f"""\n\nOriginal user context: {memory['context']}."""
     prompt += f"""\n\nThe current pruning restrictions are: {json.dumps(memory['restrictions'], indent=1)}."""
-    prompt += f"""\nPrevious actions:"""
+    prompt += """\nPrevious actions:"""
     for act in memory["actions"]:
         prompt += f"\n - {act}"
     if memory["steps_remaining"] > 2:
         prompt += f"""\nYou have {memory["steps_remaining"]} steps remaining."""
     elif memory["steps_remaining"] == 2:
-        prompt += f"""\nThis is your final opportunity to change the pruning restrictions.  Change them to the best configuration you have explored, or finalize the current restrictions."""
+        prompt += """\nThis is your final opportunity to change the pruning restrictions.  Change them to the best configuration you have explored, or finalize the current restrictions."""
     elif memory["steps_remaining"] == 1:
-        prompt += f"""\nYou have no steps remaining. You must finalize your pruning restrictions."""
+        prompt += """\nYou have no steps remaining. You must finalize your pruning restrictions."""
     return prompt

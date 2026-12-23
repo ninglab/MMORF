@@ -4,7 +4,6 @@ CC(=O)OCc1nc2cnc(Br)cc2n1C(C)(C)COC(C)=O
 FC(F)(F)Cn1ncnc1-c1cc2n(n1)-c1cc(C3CCNCC3)ccc1OCC2
 C=C(C[C@@H](Cc1ccc(-c2ccccc2)cc1)NC(=O)OC(C)(C)C)C(=O)O
 COc1cc2c(Oc3cc(C)c(C)nc3-c3cccc(C)n3)ccnc2cc1OCCNCCO
-C#CC1(O)C(C)=CC2(CC1(C)C(F)(F)F)OC(C)C(C)O2
 ClCc1ccc2c(c1)Nc1nccnc1S2
 COC(=O)c1ccc2c(c1)C=CC(=C(Cl)Cl)CO2
 C[C@@H](O)c1nc2cnc3ccsc3c2n1[C@H]1CC[C@H](CO)CC1
@@ -17,11 +16,9 @@ C[Si](C)(C)CCOCn1cc(C2CCc3c(C(=O)O)nn(COCC[Si](C)(C)C)c3C2)cn1
 O=C(OCc1ccccc1)N1CC[C@H]2CCCN(CCc3ccccc3)C[C@H]21
 Cn1oc(=O)nc1/C(=N\\OCc1cccc(NC(=O)OCCc2ccccc2)n1)c1ccccc1
 CC(C)(C)OC(=O)NC1(c2nc(NCc3ccccn3)c3c(Cl)ccn3n2)CC1
-CC[C@@H](OC(=O)c1ccccc1)[C@H]1CCCN(C(=O)OC(C)(C)C)C1
 CC(C)(C)OC(=O)N[C@@H]1c2cccnc2[C@H](O)CC[C@H]1c1cccc(F)c1F
 CC(C)(C)OC(=O)N[C@@H]1c2cccnc2[C@H](N)CC[C@H]1c1cccc(F)c1F
 CC(C)(C)OC(=O)N[C@@H]1c2cccnc2C(=O)CC[C@H]1c1cccc(F)c1F
-COCCCc1cc(CN(C(=O)[C@H]2CNCC[C@@H]2c2ccc(OCCOc3c(Cl)cc(C)cc3Cl)cc2)C2CC2)cc(OCCOC)c1
 COCCCc1cc(CN(C(=O)[C@H]2CN(C(=O)OC(C)(C)C)CC[C@@H]2c2ccc(OCCOc3c(Cl)cc(C)cc3Cl)cc2)C2CC2)cc(OCCOC)c1
 CC#CCn1c(Br)nc(C=O)c1C(=O)OC
 COC(=O)c1ccc2c(c1)C=CC(=CCl)CO2
@@ -42,12 +39,10 @@ C[C@@H]1CCCN1CCc1nnc2cc(Br)ccc2c1O
 CC(=O)NC[C@H]1CN(c2ccc3c(c2)CCCc2c(C(C)C)n[nH]c2-3)C(=O)O1
 C[C@@H]1CNC(=O)c2cc3cc(OCCCN4CCCCC4)ccc3n21
 COCCCc1cc(CN(C(=O)[C@H]2CNCC[C@@H]2c2ccc(OCCOc3c(Cl)cc(C)cc3Cl)cc2)C2CC2)cc(OCCOC)c1
-COc1cc2c(=O)[nH]c(=O)n([C@@H]3O[C@H](CO)[C@H]4OC(C)(C)O[C@H]43)c2cc1OC
 CC(C)c1ccc2c(c1)OC1(O)c3ccccc3C(=O)C21NC(=O)c1cc(-c2ccccc2)n[nH]1
 CCOC(=O)/C(N)=N/Nc1cc(Cl)ccc1[N+](=O)[O-]
 C#CC1(O)C(C)=CC2(CC1(C)C(F)(F)F)OC(C)C(C)O2
 C4=C(C(C2C(C1=CC=NC=C1)C2)(C3=CC=CC=C3)O)C=CC=C4
-Cn1oc(=O)nc1/C(=N\OCc1cccc(N)n1)c1ccccc1
 C2=C(C1=C(C=CC=C1)[N]2N(CCN(C)C)C)C3=CC=CC=C3
 C2=C(C(C1=CC=CC=C1)(CCN(C)C)C(CC)=O)C=CC=C2
 C1=C(O)C=CC4=C1C35C(C(N(CCC2=CC=CC=C2)CC3)C4)CCCC5
@@ -99,7 +94,6 @@ C1=C2C(=CC=C1)CCC(=C2)CC3=NCNC3
 C1=C2C(=CC=C1)N(C(Cl)(CN=C2C3=CC=CC=C3Cl)CO)C
 [C@@H]3(N(C1CCC1)C2CCC2)CC4=C(OC3)C(=CC=C4C(=O)N)F
 CC(C)(C)OC(=O)NC1(C2CCc3cc(Sc4cccc(OCc5ccccc5)c4)ccc3C2)COC(C)(C)OC1
-Cn1oc(=O)nc1/C(=N\OCc1cccc(NC(=O)OCCc2ccccc2)n1)c1ccccc1
 CS(=O)(=O)CCN1CCC(c2ccc3c(c2)-n2nc(-c4ncnn4CC(F)(F)F)cc2CCO3)CC1
 NC(=O)CN1CCC(c2ccc3c(c2)-n2nc(-c4ncnn4CC(F)(F)F)cc2CCO3)CC1
 C4=C(C3=C(CCN2CCN(C1=C(C=CC=C1)OC)CC2)OC(N3)=O)C=CC(=C4)F
@@ -187,8 +181,6 @@ C[Si](C)(C)CCOCn1cc(C2CCc3c(C(=O)O)nn(COCC[Si](C)(C)C)c3C2)cn1
 ClCc1ccc2c(c1)Nc1nccnc1S2
 Cn1oc(=O)nc1/C(=N\OCc1cccc(N)n1)c1ccccc1
 Cn1oc(=O)nc1/C(=N\OCc1cccc(NC(=O)OCCc2ccccc2)n1)c1ccccc1
-Cn1oc(=O)nc1/C(=N\\OCc1cccc(N)n1)c1ccccc1
-Cn1oc(=O)nc1/C(=N\\OCc1cccc(NC(=O)OCCc2ccccc2)n1)c1ccccc1
 FC(F)(F)Cn1ncnc1-c1cc2n(n1)-c1cc(C3CCNCC3)ccc1OCC2
 N#Cc5ccc4Oc1ccccc1C2=C(CCN(CC2)CC3CCCC3)c4c5
 NC(=O)CN1CCC(c2ccc3c(c2)-n2nc(-c4ncnn4CC(F)(F)F)cc2CCO3)CC1

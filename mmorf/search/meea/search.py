@@ -1,5 +1,5 @@
 from .graph import Node, MinMaxStats
-from .search_utils import batch_smiles_to_fp, is_feasible
+from .search_utils import batch_smiles_to_fp
 import torch
 import numpy as np
 from rdkit import Chem
@@ -12,20 +12,18 @@ from mmorf.utils.template_matching import reaction_from_smiles
 from rdkit.Chem import rdChemReactions
 
 class MCTS_A(object):
-    def __init__(self, target_mol, known_mols, value_model, expand_fn, device, simulations, cpuct, vfm : ValueFunctionManager, interrupt_mgr : InterruptManager, output, restrictions=None, task_context=None, max_depth=-1, feasible=False, fail_on_root_illegal=False, enable_further_expansion=True, starting_iterations=1, auto_further_expand=False, meea_original=False):
+    def __init__(self, target_mol, known_mols, value_model, expand_fn, device, simulations, cpuct, vfm : ValueFunctionManager, interrupt_mgr : InterruptManager, output, restrictions=None, task_context=None, max_depth=-1, fail_on_root_illegal=False, enable_further_expansion=True, starting_iterations=1, auto_further_expand=False, meea_original=False):
         self.target_mol = target_mol
         self.known_mols = known_mols
         self.auto_further_expand = auto_further_expand
         self.expand_fn = expand_fn
         self.value_model = value_model
-        self.force_feasible = feasible
         self.route = None
         self.task_context = task_context if task_context is not None else ""
         self.fail_on_root_illegal = fail_on_root_illegal
         self.output = output
         self.vfm = vfm
         self.interrupt_mgr = interrupt_mgr
-        self.is_feasible = is_feasible
         self.restricted_nodes = []
         self.device = device
         self.cpuct = cpuct
@@ -54,7 +52,7 @@ class MCTS_A(object):
     def revise_restrictions(self):
         unrestricted = []
         for node in self.restricted_nodes:
-            if self.is_restricted(node.reaction) or (self.force_feasible and not is_feasible(node.reaction)):
+            if self.is_restricted(node.reaction):
                 continue # still restricted
             elif node.parent is not None:
                 # no longer restricted, unrestrict in tree
@@ -150,7 +148,7 @@ class MCTS_A(object):
         const = [self.all_evaluate(1-stats[i], opening, self.output, force_compute=True) for i, opening in enumerate(openings)]
         context = self.task_context + "\n" + self.feedback
         if len(openings) == 0:
-            context += f"\nNo valid expansions are available."
+            context += "\nNo valid expansions are available."
         if self.interrupt_mgr.emit("simulation_complete", value_fn_scores=const, original_scores=stats, nodes=openings, search=self, context=context):
             # returns True when no change to the scores or nodes or value function or restrictions.
             if self.next_node is not None:
@@ -247,9 +245,8 @@ class MCTS_A(object):
                 priors = np.array([1.0 / len(expanded_policy['scores'])] * len(expanded_policy['scores']))
                 if len(reactant) == 0:
                     child = Node([], 0, cost=cost, prior=priors[i], action_mol=node.state[0], reaction=reaction, fmove=len(node.children), template=template, parent=node, cpuct=self.cpuct)
-                    if not (self.force_feasible and not is_feasible(reaction)):
-                        self.interrupt_mgr.emit("all_routes", route=self.vis_synthetic_path(child)[0][1:])
-                    if self.is_restricted(reaction) or (self.force_feasible and not is_feasible(reaction)):
+                    self.interrupt_mgr.emit("all_routes", route=self.vis_synthetic_path(child)[0][1:])
+                    if self.is_restricted(reaction):
                         self.restricted_nodes.append(child)
                         node.child_illegal[child.fmove] = 1e6
                         back_check_node = node
@@ -268,7 +265,7 @@ class MCTS_A(object):
                 else:
                     h = self.orig_value_fn(self.value_model, reactant, self.device)
                     child = Node(reactant, h, cost=cost, prior=priors[i], action_mol=node.state[0], reaction=reaction, fmove=len(node.children), template=template, parent=node, cpuct=self.cpuct)
-                    if self.is_restricted(child.reaction) or (self.force_feasible and not is_feasible(reaction)):
+                    if self.is_restricted(child.reaction):
                         print("DEBUGGING>>> Reaction restricted or infeasible: ", child.reaction)
                         self.restricted_nodes.append(child)
                         node.child_illegal[child.fmove] = 1e6
@@ -337,9 +334,8 @@ class MCTS_A(object):
                 if len(reactant) == 0:
                     # print("DEBUGGING>>> No reactant.")
                     child = Node([], 0, cost=cost, prior=priors[i], action_mol=expanded_mol, reaction=reaction, fmove=len(node.children), template=template, parent=node, cpuct=self.cpuct)
-                    if not (self.force_feasible and not is_feasible(reaction)):
-                        self.interrupt_mgr.emit("all_routes", route=self.vis_synthetic_path(child)[0][1:])
-                    if self.is_restricted(reaction) or self.is_predecessor_restricted(child) or (self.force_feasible and not is_feasible(reaction)) or (child.depth > self.restrictions.get("max_depth", -1) > 0):
+                    self.interrupt_mgr.emit("all_routes", route=self.vis_synthetic_path(child)[0][1:])
+                    if self.is_restricted(reaction) or self.is_predecessor_restricted(child) or (child.depth > self.restrictions.get("max_depth", -1) > 0):
                         self.restricted_nodes.append(child)
                         # print("DEBUGGING>>> Node depth exceeds max depth, skipping expansion.")
                         node.child_illegal[child.fmove] = 1e6
@@ -362,7 +358,7 @@ class MCTS_A(object):
                     # print("DEBUGGING>>> %d reactants." % len(reactant))
                     h = self.orig_value_fn(self.value_model, reactant, self.device)
                     child = Node(reactant, h, cost=cost, prior=priors[i], action_mol=expanded_mol, reaction=reaction, fmove=len(node.children), template=template, parent=node, cpuct=self.cpuct)
-                    if self.is_restricted(child.reaction) or self.is_predecessor_restricted(child) or (self.force_feasible and not is_feasible(reaction)) or (child.depth > self.restrictions.get("max_depth", -1) > 0):
+                    if self.is_restricted(child.reaction) or self.is_predecessor_restricted(child) or (child.depth > self.restrictions.get("max_depth", -1) > 0):
                         print("DEBUGGING>>> Reaction restricted or infeasible: ", child.reaction)
                         # print("DEBUGGING>>> Node depth exceeds max depth, skipping expansion.")
                         self.restricted_nodes.append(child)
