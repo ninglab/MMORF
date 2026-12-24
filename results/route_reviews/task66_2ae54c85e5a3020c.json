@@ -1,0 +1,272 @@
+{
+  "product": "Oc5ccc4CC2C1CCOCC1(CCN2CC3CC3)c4c5",
+  "reactions": [
+    "O=CC1CC1.Oc1ccc2c(c1)C13CCNC(C2)C1CCOC3>>Oc5ccc4CC2C1CCOCC1(CCN2CC3CC3)c4c5",
+    "Oc1ccc2c(c1)C13CCN(Cc4ccccc4)C(C2)C1CCOC3>>Oc1ccc2c(c1)C13CCNC(C2)C1CCOC3",
+    "O=C1Cc2ccc(O)cc2C2(CCNCc3ccccc3)COCCC12>>Oc1ccc2c(c1)C13CCN(Cc4ccccc4)C(C2)C1CCOC3",
+    "NCc1ccccc1.O=C1Cc2ccc(O)cc2C2(CCCl)COCCC12>>O=C1Cc2ccc(O)cc2C2(CCNCc3ccccc3)COCCC12",
+    "O=CCOCC1(CCCl)CC(=O)Cc2ccc(O)cc21>>O=C1Cc2ccc(O)cc2C2(CCCl)COCCC12",
+    "O=C1Cc2ccc(O)cc2C(CO)(CCCl)C1.O=CCBr>>O=CCOCC1(CCCl)CC(=O)Cc2ccc(O)cc21",
+    "CO.O=C1Cc2ccccc2C(CO)(CCCl)C1>>O=C1Cc2ccc(O)cc2C(CO)(CCCl)C1",
+    "OCC1(CCCl)CC=Cc2ccccc21.OO>>O=C1Cc2ccccc2C(CO)(CCCl)C1",
+    "OCC1(CCCl)CCCc2ccccc21>>OCC1(CCCl)CC=Cc2ccccc21",
+    "O=CC1(CCCl)CCCc2ccccc21>>OCC1(CCCl)CCCc2ccccc21"
+  ],
+  "length": 10,
+  "value": 0.0,
+  "value_synth_only": 0.0,
+  "GHS": [
+    "H225",
+    "H226",
+    "H271",
+    "H302",
+    "H314",
+    "H351"
+  ],
+  "Maximum SlowCarc Score": 0.9068104982376098,
+  "Maximum FastCarc Score": 1,
+  "Maximum Pyrophoricity Score": 0.0,
+  "Total Cost for 1g of each starting material": 441.64458717497155,
+  "molecule_details": {
+    "OCC1(CCCl)CC=Cc2ccccc21": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][C]([H])([H])[C]1([C]([H])([H])[C]([H])([H])[Cl])[c]2[c]([H])[c]([H])[c]([H])[c]([H])[c]2[C]([H])=[C]([H])[C]1([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.3124168261885643,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 7,
+      "is_building_block": false,
+      "depth_in_route": 7,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "NCc1ccccc1": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][c]1[c]([H])[c]([H])[c]([C]([H])([H])[N]([H])[H])[c]([H])[c]1[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.25189374685287474,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 3,
+      "is_building_block": true,
+      "depth_in_route": 3,
+      "ghs": [
+        "H226",
+        "H302"
+      ],
+      "estimated_cost": 10.815713171047888
+    },
+    "CO": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][C]([H])([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.3412977606058121,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 6,
+      "is_building_block": true,
+      "depth_in_route": 6,
+      "ghs": [
+        "H225",
+        "H351"
+      ],
+      "estimated_cost": 79.04363169956446
+    },
+    "O=CCOCC1(CCCl)CC(=O)Cc2ccc(O)cc21": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]([C]([H])([H])[O][C]([H])([H])[C]([H])=[O])([C]([H])([H])[C]([H])([H])[Cl])[C]([H])([H])[C](=[O])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.2207934267818928,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 4,
+      "is_building_block": false,
+      "depth_in_route": 4,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=C1Cc2ccccc2C(CO)(CCCl)C1": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][C]([H])([H])[C]1([C]([H])([H])[C]([H])([H])[Cl])[c]2[c]([H])[c]([H])[c]([H])[c]([H])[c]2[C]([H])([H])[C](=[O])[C]1([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.17742763608694076,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 6,
+      "is_building_block": false,
+      "depth_in_route": 6,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=CC1CC1": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C](=[O])[C]1([H])[C]([H])([H])[C]1([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.20849847346544265,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 0,
+      "is_building_block": true,
+      "depth_in_route": 0,
+      "ghs": [
+        "H225"
+      ],
+      "estimated_cost": 90.83094213777846
+    },
+    "Oc1ccc2c(c1)C13CCNC(C2)C1CCOC3": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]13[C]([H])([H])[O][C]([H])([H])[C]([H])([H])[C]1([H])[C]([H])([N]([H])[C]([H])([H])[C]3([H])[H])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.01994687891565263,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 0,
+      "is_building_block": false,
+      "depth_in_route": 0,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=C1Cc2ccc(O)cc2C2(CCCl)COCCC12": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]1([C]([H])([H])[C]([H])([H])[Cl])[C]([H])([H])[O][C]([H])([H])[C]([H])([H])[C]1([H])[C](=[O])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.09801536723971367,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 3,
+      "is_building_block": false,
+      "depth_in_route": 3,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "Oc1ccc2c(c1)C13CCN(Cc4ccccc4)C(C2)C1CCOC3": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]13[C]([H])([H])[O][C]([H])([H])[C]([H])([H])[C]1([H])[C]([H])([N]([C]([H])([H])[c]1[c]([H])[c]([H])[c]([H])[c]([H])[c]1[H])[C]([H])([H])[C]3([H])[H])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.020856974506750704,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 1,
+      "is_building_block": false,
+      "depth_in_route": 1,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=C1Cc2ccc(O)cc2C(CO)(CCCl)C1": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]([C]([H])([H])[O][H])([C]([H])([H])[C]([H])([H])[Cl])[C]([H])([H])[C](=[O])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.1557938601821661,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 5,
+      "is_building_block": false,
+      "depth_in_route": 5,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "OO": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][O][H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.785779744386673,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 7,
+      "is_building_block": true,
+      "depth_in_route": 7,
+      "ghs": [
+        "H271",
+        "H314"
+      ],
+      "estimated_cost": 79.04363169956446
+    },
+    "O=CCBr": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C](=[O])[C]([H])([H])[Br]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.9068104982376098,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 5,
+      "is_building_block": true,
+      "depth_in_route": 5,
+      "ghs": [],
+      "estimated_cost": 48.424215071345174
+    },
+    "Oc5ccc4CC2C1CCOCC1(CCN2CC3CC3)c4c5": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]13[C]([H])([H])[O][C]([H])([H])[C]([H])([H])[C]1([H])[C]([H])([N]([C]([H])([H])[C]1([H])[C]([H])([H])[C]1([H])[H])[C]([H])([H])[C]3([H])[H])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.011626327666454018,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 0,
+      "is_building_block": false,
+      "depth_in_route": 0,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=C1Cc2ccc(O)cc2C2(CCNCc3ccccc3)COCCC12": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]1([C]([H])([H])[C]([H])([H])[N]([H])[C]([H])([H])[c]3[c]([H])[c]([H])[c]([H])[c]([H])[c]3[H])[C]([H])([H])[O][C]([H])([H])[C]([H])([H])[C]1([H])[C](=[O])[C]2([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.07457226794213057,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 2,
+      "is_building_block": false,
+      "depth_in_route": 2,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "OCC1(CCCl)CCCc2ccccc21": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][C]([H])([H])[C]1([C]([H])([H])[C]([H])([H])[Cl])[c]2[c]([H])[c]([H])[c]([H])[c]([H])[c]2[C]([H])([H])[C]([H])([H])[C]1([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.23868105113506316,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 8,
+      "is_building_block": false,
+      "depth_in_route": 8,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=CC1(CCCl)CCCc2ccccc21": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C](=[O])[C]1([C]([H])([H])[C]([H])([H])[Cl])[c]2[c]([H])[c]([H])[c]([H])[c]([H])[c]2[C]([H])([H])[C]([H])([H])[C]1([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.3540658921003342,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 9,
+      "is_building_block": true,
+      "depth_in_route": 9,
+      "ghs": [],
+      "estimated_cost": 133.4864533956711
+    }
+  },
+  "task_id": 66,
+  "route_hash": "2ae54c85e5a3020c",
+  "source_files": [
+    "LARC/Mistral.jsonl"
+  ]
+}

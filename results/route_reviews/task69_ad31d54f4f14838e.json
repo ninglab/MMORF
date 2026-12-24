@@ -1,0 +1,67 @@
+{
+  "product": "C1=C(O)C=CC3=C1C24C(C(NCC2)C3)CCCC4",
+  "reactions": [
+    "NCCC1=CC=C(C=C1)O.O=CCCC=O>>C1=C(O)C=CC2=C1C34C(C(NCC3)C2)CCCC4"
+  ],
+  "length": 1,
+  "value": 0.0,
+  "value_synth_only": 0.0,
+  "GHS": [
+    "H315"
+  ],
+  "Maximum SlowCarc Score": 0.5393017351627349,
+  "Maximum FastCarc Score": 0,
+  "Maximum Pyrophoricity Score": 0.0,
+  "Total Cost for 1g of each starting material": 154.90438665501713,
+  "molecule_details": {
+    "C1=C(O)C=CC2=C1C34C(C(NCC3)C2)CCCC4": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]2[c]([c]1[H])[C]13[C]([H])([H])[C]([H])([H])[N]([H])[C]([H])([C]2([H])[H])[C]1([H])[C]([H])([H])[C]([H])([H])[C]([H])([H])[C]3([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.035731049999594686,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 0,
+      "is_building_block": false,
+      "depth_in_route": 0,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "O=CCCC=O": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C](=[O])[C]([H])([H])[C]([H])([H])[C]([H])=[O]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.5393017351627349,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 0,
+      "is_building_block": true,
+      "depth_in_route": 0,
+      "ghs": [],
+      "estimated_cost": 114.09141351445786
+    },
+    "NCCC1=CC=C(C=C1)O": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][c]1[c]([H])[c]([H])[c]([C]([H])([H])[C]([H])([H])[N]([H])[H])[c]([H])[c]1[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.3166355550289154,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 0,
+      "is_building_block": false,
+      "depth_in_route": 0,
+      "ghs": [
+        "H315"
+      ],
+      "estimated_cost": 40.81297314055928
+    }
+  },
+  "task_id": 69,
+  "route_hash": "ad31d54f4f14838e",
+  "source_files": [
+    "LLM/Qwen80B.jsonl"
+  ]
+}
