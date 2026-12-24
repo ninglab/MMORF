@@ -1,5 +1,8 @@
 # MMORF
 
+This is the official implementation of MMORF: A Multi-agent Framework for Designing Multi-
+objective Retrosynthesis Planning Systems!
+
 ## Setup
 
 ### Manual Installation
@@ -18,15 +21,14 @@ final path, so no copying is needed:
 unzip mmorf_largefiles.zip
 ```
 
-This places the model and data files, including those for the supplementary
-AiZynthFinder MCTS-based implementation, in the following locations:
+This places the model and data files in the following locations:
 ```
 mmorf/saved_model/policy_model.ckpt
 mmorf/saved_model/template_rules.dat
 mmorf/saved_model/value_pc.pt
 mmorf/prepare_data/origin_dict.csv
 mmorf/prepare_data/purch_cost.json
-data/aizynthfinder/
+data/aizynthfinder/...
 ```
 
 3. Install Python 3.11.1, then run the following commands from the project root:
