@@ -1,0 +1,82 @@
+{
+  "product": "C#CC1(O)C(C)=CC2(CC1(C)C(F)(F)F)OC(C)C(C)O2",
+  "reactions": [
+    "C#CC(=O)C(F)(F)F>>C#CC(O)(C(F)(F)F)C",
+    "C#CC(O)(C(F)(F)F)C.CC(O)C(O)C>>C#CC1(O)C(C)=CC2(CC1(C)C(F)(F)F)OC(C)C(C)O2"
+  ],
+  "length": 2,
+  "value": 0.0,
+  "value_synth_only": 0.0,
+  "GHS": [
+    "H227"
+  ],
+  "Maximum SlowCarc Score": 0.7772300839424133,
+  "Maximum FastCarc Score": 1,
+  "Maximum Pyrophoricity Score": 0.0,
+  "Total Cost for 1g of each starting material": 222.37012056790456,
+  "molecule_details": {
+    "CC(O)C(O)C": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][O][C]([H])([C]([H])([H])[H])[C]([H])([O][H])[C]([H])([H])[H]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.3673622846603394,
+        "FastCarc (Binary alert indicator, not always accurate)": 0
+      },
+      "reaction": 1,
+      "is_building_block": false,
+      "depth_in_route": 1,
+      "ghs": [
+        "H227"
+      ],
+      "estimated_cost": 146.34985172734417
+    },
+    "C#CC(=O)C(F)(F)F": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C]#[C][C](=[O])[C]([F])([F])[F]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.7216057777404785,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 0,
+      "is_building_block": true,
+      "depth_in_route": 0,
+      "ghs": [],
+      "estimated_cost": 76.02026884056038
+    },
+    "C#CC(O)(C(F)(F)F)C": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C]#[C][C]([O][H])([C]([H])([H])[H])[C]([F])([F])[F]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.7772300839424133,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 0,
+      "is_building_block": false,
+      "depth_in_route": 0,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    },
+    "C#CC1(O)C(C)=CC2(CC1(C)C(F)(F)F)OC(C)C(C)O2": {
+      "IUPAC_name": "Not requested",
+      "SMILES_with_explicit_hydrogens": "[H][C]#[C][C]1([O][H])[C]([C]([H])([H])[H])=[C]([H])[C]2([O][C]([H])([C]([H])([H])[H])[C]([H])([C]([H])([H])[H])[O]2)[C]([H])([H])[C]1([C]([H])([H])[H])[C]([F])([F])[F]",
+      "pyrophoricity (Similarity-based alert score)": 0.0,
+      "carcinogenicity": {
+        "SlowCarc (Risk score, not always accurate)": 0.5158003091812133,
+        "FastCarc (Binary alert indicator, not always accurate)": 1
+      },
+      "reaction": 1,
+      "is_building_block": false,
+      "depth_in_route": 1,
+      "ghs": [],
+      "estimated_cost": "intermediate, not purchased"
+    }
+  },
+  "task_id": 44,
+  "route_hash": "188f353f93dffe63",
+  "source_files": [
+    "LLM/Qwen80B.jsonl"
+  ]
+}
